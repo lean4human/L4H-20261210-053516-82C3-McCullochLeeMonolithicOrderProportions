@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-053516-82C3-McCullochLeeMonolithicOrderProportions",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does there exist a positive integer $k$ and a real number $r\\in(0,1)$ such that infinitely many pairwise nonisomorphic finite nonsolvable monolithic groups $G$ satisfy $\\rho_k(G)\\ge r$? Does the same existence statement hold for $\\rho_k^*(G)\\ge r$? Since $\\rho_k^*(G)\\le\\rho_k(G)$, a family meeting the exact-order bound also meets the dividing-order bound for the same $k$ and $r$.",
+          "title": "McCulloch and Lee’s Question 6.1(5) on element orders in monolithic groups",
+          "value": "Corollary 2.7 uses monolithic quotients to reduce the search for the supremum of the dividing-order proportion."
+        },
+        "zh": {
+          "statement": "是否存在正整数 $k$ 和实数 $r\\in(0,1)$，使得无穷多个两两不同构的有限不可解单基群 $G$ 都满足 $\\rho_k(G)\\ge r$？对于恰好阶比例，是否也存在这样的 $k$、$r$ 和无穷群族，使其中每个群都满足 $\\rho_k^*(G)\\ge r$？由于 $\\rho_k^*(G)\\le\\rho_k(G)$，满足恰好阶比例下界的群族也对同一个 $k$ 和 $r$ 满足整除阶比例下界。",
+          "title": "McCulloch 与 Lee 的问题 6.1(5) 中单基群的元素阶比例",
+          "value": "推论 2.7 利用单基商群缩小了求整除阶比例上确界所需考察的群的范围。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ryan McCulloch",
+          "Lee Tae Young"
+        ],
+        "locator": "§6, Question 6.1(5), both proportions, printed p. 29 (PDF p. 29).",
+        "path": "README.md",
+        "prior_credit": "McCulloch and Lee pose both parts in arXiv:2602.19340v2. The fixed TrureTuring declaration question_6_1_5 answers both affirmatively using the regular wreath products of A_5 by elementary abelian 2-groups of rank at least four, with k = 60 and r = 1/2.",
+        "revision": "28a89c1f1cd3acea40d61101da7b388bb0b2146b",
+        "sha256": "bb0f47c9f3c4ff54d8e196adc543c2db2c329acd26e21b0e920cc6fdca23fd87"
+      },
+      "state": "preparing",
+      "target_digest": "73bb3840dbec0bd462160dcf9f5e9e4ce318047cb6de5885b872221ac6f62c2b"
+    }
+  }
 }

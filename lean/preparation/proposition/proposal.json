@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does there exist a positive integer $k$ and a real number $r\\in(0,1)$",
+      "id": "parameters",
+      "lean_fragment": "∃ (k : ℕ) (r : ℝ), 0 < k ∧ 0 < r ∧ r < 1 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "infinitely many pairwise nonisomorphic finite nonsolvable monolithic groups $G$",
+      "id": "infinitely-many-isomorphism-types",
+      "lean_fragment": "∃ (G : ℕ → Type) (groups : ∀ n, Group (G n)),\n      (∀ m n : ℕ, m ≠ n →\n        letI := groups m\n        letI := groups n\n        ¬ Nonempty (G m ≃* G n))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "pairwise nonisomorphic finite nonsolvable monolithic groups $G$",
+      "id": "finite-nonsolvable",
+      "lean_fragment": "∀ n : ℕ,\n        letI := groups n\n        Finite (G n) ∧\n        ¬ Group.IsSolvable (G n) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A finite group is monolithic if it has a unique minimal nontrivial normal subgroup.",
+      "id": "monolith",
+      "lean_fragment": "(∃ N : Subgroup (G n), IsLeast {H : Subgroup (G n) | H.Normal ∧ H ≠ ⊥} N)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\rho_k(G)=\\frac{\\bigl|\\{g\\in G\\colon o(g)\\mid k\\}\\bigr|}{|G|}",
+      "id": "dividing-order-proportion",
+      "lean_fragment": "r ≤ (Nat.card {g : G n // orderOf g ∣ k} : ℝ) / Nat.card (G n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\rho_k^*(G)=\\frac{\\bigl|\\{g\\in G\\colon o(g)=k\\}\\bigr|}{|G|}",
+      "id": "exact-order-proportion",
+      "lean_fragment": "r ≤ (Nat.card {g : G n // orderOf g = k} : ℝ) / Nat.card (G n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Since $\\rho_k^*(G)\\le\\rho_k(G)$, a family meeting the exact-order bound also meets the dividing-order bound for the same $k$ and $r$.",
+      "id": "both-lower-bounds",
+      "lean_fragment": "r ≤ (Nat.card {g : G n // orderOf g ∣ k} : ℝ) / Nat.card (G n) ∧\n        r ≤ (Nat.card {g : G n // orderOf g = k} : ℝ) / Nat.card (G n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does there exist a positive integer $k$ and a real number $r\\in(0,1)$ such that infinitely many pairwise nonisomorphic finite nonsolvable monolithic groups $G$ satisfy $\\rho_k(G)\\ge r$? Does the same existence statement hold for $\\rho_k^*(G)\\ge r$?",
+      "id": "two-existence-questions",
+      "lean_fragment": "r ≤ (Nat.card {g : G n // orderOf g ∣ k} : ℝ) / Nat.card (G n) ∧\n        r ≤ (Nat.card {g : G n // orderOf g = k} : ℝ) / Nat.card (G n)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-28a89c1f1cd3acea40d61101da7b388bb0b2146b",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target encodes both questions by one natural-number-indexed family of pairwise nonisomorphic groups with common witnesses k and r. The exact-order subset is contained in the dividing-order subset, so an affirmative exact-order family already satisfies the other bound at the same witnesses.",
+      "credit": "Ryan McCulloch and Lee Tae Young pose both questions in arXiv:2602.19340v2, §6, Question 6.1(5), page 29, and give the proportions in Definition 2.1. The registered affirmative solution is TrureTuring’s question_6_1_5 at revision 60e05b8f00446405fcf3d4251896a4c004852ef7.",
+      "motivation": "Corollary 2.7 reduces the search for the dividing-order supremum to finite nonsolvable monolithic groups with soluble quotient by the socle. Question 6.1(5) asks whether a fixed positive proportion can persist for infinitely many isomorphism types of finite nonsolvable monolithic groups, for element orders dividing k and for element orders equal to k.",
+      "statement": "Does there exist a positive integer $k$ and a real number $r\\in(0,1)$ such that infinitely many pairwise nonisomorphic finite nonsolvable monolithic groups $G$ satisfy $\\rho_k(G)\\ge r$? Does the same existence statement hold for $\\rho_k^*(G)\\ge r$? Since $\\rho_k^*(G)\\le\\rho_k(G)$, a family meeting the exact-order bound also meets the dividing-order bound for the same $k$ and $r$.",
+      "title": "McCulloch and Lee’s Question 6.1(5) on element orders in monolithic groups"
+    },
+    "zh": {
+      "contribution": "Lean 目标用自然数索引的两两不同构群族承载共同见证 k 和 r。恰好 k 阶的元素集合包含于阶整除 k 的元素集合，因此满足恰好阶下界的群族由同一组见证满足整除阶下界。",
+      "credit": "Ryan McCulloch 与 Lee Tae Young 在 arXiv:2602.19340v2 第 29 页问题 6.1(5) 提出两个问句，并在定义 2.1 给出比例记号。已登记的肯定解答归于 TrureTuring 固定提交 60e05b8f00446405fcf3d4251896a4c004852ef7 的声明 question_6_1_5。",
+      "motivation": "推论 2.7 将整除阶比例上确界的考察缩小到对唯一的极小非平凡正规子群取商后可解的有限不可解单基群。问题 6.1(5) 问整除阶和恰好阶这两个比例能否各自在无穷多个同构类型上保持一个固定的正下界，原题要求群有限、不可解且单基。",
+      "statement": "是否存在正整数 $k$ 和实数 $r\\in(0,1)$，使得无穷多个两两不同构的有限不可解单基群 $G$ 都满足 $\\rho_k(G)\\ge r$？对于恰好阶比例，是否也存在这样的 $k$、$r$ 和无穷群族，使其中每个群都满足 $\\rho_k^*(G)\\ge r$？由于 $\\rho_k^*(G)\\le\\rho_k(G)$，满足恰好阶比例下界的群族也对同一个 $k$ 和 $r$ 满足整除阶比例下界。",
+      "title": "McCulloch 与 Lee 的问题 6.1(5) 中单基群的元素阶比例"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-053516-82C3-McCullochLeeMonolithicOrderProportions",
+  "review_scope": {
+    "boundary_cases": "The source question admits k = 1, for which both counts include just the identity, while the open interval excludes r = 0 and r = 1. Equality at the requested lower bound is allowed, and finite groups are nonempty so the denominator is positive.",
+    "correspondence": {
+      "conclusion": "For every natural-number index the Lean target places the same real r below both ratios using weak inequalities. Exact-order witnesses also meet the dividing-order bound at the same k and r.",
+      "correspondence": "Multiplicative equivalence expresses group isomorphism, IsLeast packages the monolith, and Nat.card of each order subtype divided by Nat.card of the group gives its real ratio. A countably infinite list of distinct finite-group isomorphism types expresses the requested infinitude.",
+      "definitions": "Definition 2.1 specialized to S = G counts element orders dividing k and element orders equal to k, respectively, with denominator |G|. In a finite group, a unique minimal nontrivial normal subgroup is the least of all nontrivial normal subgroups.",
+      "hypotheses": "The positive natural number k and the real r in the open interval (0,1) are chosen before the family. Each group is finite, nonsolvable, and monolithic, and distinct indices name nonisomorphic groups.",
+      "reviewer": "site-review-ud7kDo0vdm-tk6aEIUAsU_UCrMfHc_stk3rvO5rBbnc",
+      "scope": "The target represents both sentences of Question 6.1(5). Corollary 2.7 motivates the question, and properties of the quotient by the monolith in the registered proof are additional witness properties. The other numbered questions have separate source coordinates.",
+      "source_statement": "The frozen README presents both sentences of arXiv:2602.19340v2, Question 6.1(5), page 29. The first asks about the dividing-order ratio and the second asks the same existence question about the exact-order ratio."
+    },
+    "dependencies": "The frozen target imports Mathlib for groups, multiplicative equivalences, orderOf, normal subgroups, solvability, finite cardinality and real numbers. Source attribution points to the paper for the question and the fixed TrureTuring declaration for the proof.",
+    "domains": "The order parameter belongs to the natural numbers with positivity, r belongs to the real numbers, the index belongs to the natural numbers, and G n is a small type equipped with a group structure. Every finite group has a small representative up to isomorphism.",
+    "nonvacuity": "The fixed declaration supplies k = 60 and r = 1/2 with a group at every rank at least four. All such groups have finite positive cardinality, are nonsolvable and monolithic, and have different isomorphism types at different ranks.",
+    "preparer": "site-publication-28a89c1f1cd3acea40d61101da7b388bb0b2146b",
+    "reviewer": "site-review-ud7kDo0vdm-tk6aEIUAsU_UCrMfHc_stk3rvO5rBbnc",
+    "source_sha256": "bb0f47c9f3c4ff54d8e196adc543c2db2c329acd26e21b0e920cc6fdca23fd87",
+    "target_digest": "73bb3840dbec0bd462160dcf9f5e9e4ce318047cb6de5885b872221ac6f62c2b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ryan McCulloch",
+      "Lee Tae Young"
+    ],
+    "locator": "§6, Question 6.1(5), both proportions, printed p. 29 (PDF p. 29).",
+    "path": "README.md",
+    "prior_credit": "McCulloch and Lee pose both parts in arXiv:2602.19340v2. The fixed TrureTuring declaration question_6_1_5 answers both affirmatively using the regular wreath products of A_5 by elementary abelian 2-groups of rank at least four, with k = 60 and r = 1/2.",
+    "revision": "28a89c1f1cd3acea40d61101da7b388bb0b2146b",
+    "sha256": "bb0f47c9f3c4ff54d8e196adc543c2db2c329acd26e21b0e920cc6fdca23fd87"
+  },
+  "source_digest": "bb0f47c9f3c4ff54d8e196adc543c2db2c329acd26e21b0e920cc6fdca23fd87",
+  "sources": {
+    "README.md": {
+      "sha256": "bb0f47c9f3c4ff54d8e196adc543c2db2c329acd26e21b0e920cc6fdca23fd87"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- One infinite family meets both lower bounds from Question 6.1(5). -/\ndef wishpool_target_prop : Prop :=\n  ∃ (k : ℕ) (r : ℝ), 0 < k ∧ 0 < r ∧ r < 1 ∧\n    ∃ (G : ℕ → Type) (groups : ∀ n, Group (G n)),\n      (∀ m n : ℕ, m ≠ n →\n        letI := groups m\n        letI := groups n\n        ¬ Nonempty (G m ≃* G n)) ∧\n      ∀ n : ℕ,\n        letI := groups n\n        Finite (G n) ∧\n        ¬ Group.IsSolvable (G n) ∧\n        (∃ N : Subgroup (G n), IsLeast {H : Subgroup (G n) | H.Normal ∧ H ≠ ⊥} N) ∧\n        r ≤ (Nat.card {g : G n // orderOf g ∣ k} : ℝ) / Nat.card (G n) ∧\n        r ≤ (Nat.card {g : G n // orderOf g = k} : ℝ) / Nat.card (G n)\n",
+    "state": "preparing",
+    "target_digest": "73bb3840dbec0bd462160dcf9f5e9e4ce318047cb6de5885b872221ac6f62c2b"
+  },
+  "target_id": "proposition"
+}

@@ -24,6 +24,30 @@
           "value": "推论 2.7 利用单基商群缩小了求整除阶比例上确界所需考察的群的范围。"
         }
       },
+      "review": {
+        "boundary_cases": "The source question admits k = 1, for which both counts include just the identity, while the open interval excludes r = 0 and r = 1. Equality at the requested lower bound is allowed, and finite groups are nonempty so the denominator is positive.",
+        "correspondence": {
+          "conclusion": "For every natural-number index the Lean target places the same real r below both ratios using weak inequalities. Exact-order witnesses also meet the dividing-order bound at the same k and r.",
+          "correspondence": "Multiplicative equivalence expresses group isomorphism, IsLeast packages the monolith, and Nat.card of each order subtype divided by Nat.card of the group gives its real ratio. A countably infinite list of distinct finite-group isomorphism types expresses the requested infinitude.",
+          "definitions": "Definition 2.1 specialized to S = G counts element orders dividing k and element orders equal to k, respectively, with denominator |G|. In a finite group, a unique minimal nontrivial normal subgroup is the least of all nontrivial normal subgroups.",
+          "hypotheses": "The positive natural number k and the real r in the open interval (0,1) are chosen before the family. Each group is finite, nonsolvable, and monolithic, and distinct indices name nonisomorphic groups.",
+          "reviewer": "site-review-ud7kDo0vdm-tk6aEIUAsU_UCrMfHc_stk3rvO5rBbnc",
+          "scope": "The target represents both sentences of Question 6.1(5). Corollary 2.7 motivates the question, and properties of the quotient by the monolith in the registered proof are additional witness properties. The other numbered questions have separate source coordinates.",
+          "source_statement": "The frozen README presents both sentences of arXiv:2602.19340v2, Question 6.1(5), page 29. The first asks about the dividing-order ratio and the second asks the same existence question about the exact-order ratio."
+        },
+        "dependencies": "The frozen target imports Mathlib for groups, multiplicative equivalences, orderOf, normal subgroups, solvability, finite cardinality and real numbers. Source attribution points to the paper for the question and the fixed TrureTuring declaration for the proof.",
+        "domains": "The order parameter belongs to the natural numbers with positivity, r belongs to the real numbers, the index belongs to the natural numbers, and G n is a small type equipped with a group structure. Every finite group has a small representative up to isomorphism.",
+        "evidence": {
+          "audit_sha256": "a0818f860e2e04050e51e2d7ae083b2c3213f7c97661c125954d2198794eb9c9",
+          "owner_pull_request": 1,
+          "proposal_sha256": "076c35d72b78e1a551b65f32d819c570755da58fa4e5191e0347bd2d5b149309"
+        },
+        "nonvacuity": "The fixed declaration supplies k = 60 and r = 1/2 with a group at every rank at least four. All such groups have finite positive cardinality, are nonsolvable and monolithic, and have different isomorphism types at different ranks.",
+        "preparer": "site-publication-28a89c1f1cd3acea40d61101da7b388bb0b2146b",
+        "reviewer": "site-review-ud7kDo0vdm-tk6aEIUAsU_UCrMfHc_stk3rvO5rBbnc",
+        "source_sha256": "bb0f47c9f3c4ff54d8e196adc543c2db2c329acd26e21b0e920cc6fdca23fd87",
+        "target_digest": "73bb3840dbec0bd462160dcf9f5e9e4ce318047cb6de5885b872221ac6f62c2b"
+      },
       "source": {
         "authors": [
           "Ryan McCulloch",
@@ -35,7 +59,7 @@
         "revision": "28a89c1f1cd3acea40d61101da7b388bb0b2146b",
         "sha256": "bb0f47c9f3c4ff54d8e196adc543c2db2c329acd26e21b0e920cc6fdca23fd87"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "73bb3840dbec0bd462160dcf9f5e9e4ce318047cb6de5885b872221ac6f62c2b"
     }
   }

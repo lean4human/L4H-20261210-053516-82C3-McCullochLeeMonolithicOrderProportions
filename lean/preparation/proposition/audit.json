@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The source question includes k = 1 and excludes both endpoints of the real interval.",
+      "clause": "parameters",
+      "conclusion": "The subsequent family and both of its bounds are established for these fixed parameters.",
+      "definitions": "A positive integer is represented by a natural number with 0 < k, and the real open interval is represented by 0 < r and r < 1.",
+      "dependencies": "The parameter types and inequalities use Mathlib natural and real numbers with their usual orders.",
+      "hypotheses": "Positivity applies to the single k and single r that are common to all the groups.",
+      "nonvacuity": "The fixed witnesses 60 and one half lie in the requested parameter domains.",
+      "quantifiers": "The existential binders for k and r come before the family and its universal index quantifier.",
+      "scope_and_credit": "Question 6.1(5) fixes these domains. The specific witness values belong to the registered TrureTuring answer.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For m = n the pairwise condition imposes no restriction. Relabelling finite group carriers preserves their isomorphism types.",
+      "clause": "infinitely-many-isomorphism-types",
+      "conclusion": "There is an infinite sequence of distinct group isomorphism types, which realizes the paper’s infinitude of groups.",
+      "definitions": "A multiplicative equivalence is a group isomorphism, and the locally supplied instances are the structures on the indexed groups.",
+      "dependencies": "The encoding uses Mathlib Group, multiplicative equivalences, and the natural numbers as indices.",
+      "hypotheses": "Different indices are compared under m ≠ n, with the finiteness requirement imposed on every member in the next conjunct.",
+      "nonvacuity": "The registered family at ranks n + 4 has different group cardinalities at different indices.",
+      "quantifiers": "The family is chosen existentially, and the pairwise condition ranges over every pair of distinct natural indices.",
+      "scope_and_credit": "Question 6.1(5) asks for infinitely many groups. The archive and frozen reading make the isomorphism-type interpretation explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A group has an identity, so every such finite carrier has positive cardinality. A trivial group is solvable and excluded.",
+      "clause": "finite-nonsolvable",
+      "conclusion": "Each family member is a finite nonsolvable group as required in both questions.",
+      "definitions": "Finite describes the group carrier, and negating Group.IsSolvable expresses nonsolvability for its installed group structure.",
+      "dependencies": "The target uses the Finite predicate and Group.IsSolvable available through Mathlib.",
+      "hypotheses": "Both restrictions hold on the same groups that satisfy monolithicity and the two numerical bounds.",
+      "nonvacuity": "The fixed declaration provides both Finite and the negated solvability assertion at every rank at least four.",
+      "quantifiers": "Finiteness and nonsolvability are asserted for every natural index in the family.",
+      "scope_and_credit": "Finiteness and nonsolvability are explicit in Question 6.1(5), and the witnesses are credited to TrureTuring.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The bottom subgroup is explicitly excluded. The whole group can be its own monolith in the simple case.",
+      "clause": "monolith",
+      "conclusion": "In that finite lattice the unique minimal nontrivial normal subgroup is least, and a least member is uniquely minimal.",
+      "definitions": "IsLeast asserts membership in the set of normal subgroups distinct from the bottom subgroup and containment in each member.",
+      "dependencies": "Subgroup.Normal, the bottom subgroup and IsLeast supply the normal-subgroup and order predicates in Mathlib.",
+      "hypotheses": "The subgroup lattice is finite because the group itself is finite, so each nontrivial normal subgroup contains a minimal one.",
+      "nonvacuity": "The projection kernel is the least nontrivial normal subgroup in the fixed wreath-product witnesses.",
+      "quantifiers": "For each indexed group there exists a subgroup N that is least among its nontrivial normal subgroups.",
+      "scope_and_credit": "The terminology matches the use in Corollary 2.7 and Question 6.1(5). The upstream abelian quotient is an additional witness property.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 1 precisely the identity is counted. Divisibility points from the element order to the fixed integer k.",
+      "clause": "dividing-order-proportion",
+      "conclusion": "The Lean comparison r ≤ ratio expresses the paper’s weak lower bound for the dividing-order proportion.",
+      "definitions": "The numerator counts the subtype whose element order divides k. The denominator is the full group cardinality viewed in the reals.",
+      "dependencies": "Mathlib orderOf, natural divisibility, Nat.card and real division give the ratio in the notation of Definition 2.1.",
+      "hypotheses": "The group is finite and nonempty, and the natural orderOf is interpreted with respect to its indexed group instance.",
+      "nonvacuity": "Every element in the fixed family has order dividing 60, so this count is the whole group cardinality.",
+      "quantifiers": "For each group all of its elements are tested against the fixed k, and its proportion is compared with the fixed r.",
+      "scope_and_credit": "The dividing-order ratio is the first expression of Definition 2.1 with S = G, and the first question is due to McCulloch and Lee.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 1 both ratios count the identity only. Equality at the threshold is allowed by the paper’s lower-bound question.",
+      "clause": "exact-order-proportion",
+      "conclusion": "The weak inequality encodes the second question using the starred ratio from Definition 2.1.",
+      "definitions": "The numerator counts precisely the elements of order equal to k, and the denominator counts all elements of the group.",
+      "dependencies": "The target uses orderOf, an equality subtype, Nat.card and real division for the exact-order ratio.",
+      "hypotheses": "The order uses the indexed group structure and the finite nonempty carrier makes the denominator positive.",
+      "nonvacuity": "The registered proof gives a strict majority of elements of order 60 in every witness group, yielding the requested weak bound at one half.",
+      "quantifiers": "Every indexed group is subject to the exact-order comparison with the same chosen k and r.",
+      "scope_and_credit": "The starred ratio is the second expression of the paper’s Definition 2.1. The fixed TrureTuring declaration supplies a witness to the second question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The pointwise inclusion gives a weak inequality, including the equality case k = 1, and preserves equality at either bound.",
+      "clause": "both-lower-bounds",
+      "conclusion": "An affirmative answer to the exact-order question supplies the dividing-order witnesses as well. Conversely the simultaneous conclusion contains both affirmative answers.",
+      "definitions": "Every element with order equal to k has order dividing k, so the exact-order subtype injects into the dividing-order subtype.",
+      "dependencies": "The correspondence uses finite cardinality monotonicity under inclusion and transitivity of the real order. The target states both bounds explicitly.",
+      "hypotheses": "The inclusion compares counts in one finite group and uses the same positive denominator and the same integer k.",
+      "nonvacuity": "The registered family simultaneously has dividing-order ratio one and exact-order ratio strictly above one half.",
+      "quantifiers": "Both comparisons are inside the same universal family clause, with k and r chosen once outside it.",
+      "scope_and_credit": "The comparison sentence is the frozen manuscript’s explanation of how the two questions posed by McCulloch and Lee fit a single Lean proposition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The statements use ≥ and the Lean target places r on the left of ≤, so either exact equality with r can be used.",
+      "clause": "two-existence-questions",
+      "conclusion": "The ordinary ratio is at least r in the first question and the starred ratio is at least r in the second. The Lean conjuncts state both lower bounds.",
+      "definitions": "Both displayed counts are ratios relative to the same group cardinality, with the first using divisibility and the second using equality.",
+      "dependencies": "The bounds use proportions from Definition 2.1 and the family quantifiers from Question 6.1(5).",
+      "hypotheses": "The two questions use the same admissible parameter domains and the same class of finite nonsolvable monolithic groups.",
+      "nonvacuity": "The fixed upstream witnesses attain ratio one for the dividing test and an exact-order ratio greater than one half on every member.",
+      "quantifiers": "Each source question asks for existence of a pair of constants and infinitely many group isomorphism types at those constants.",
+      "scope_and_credit": "The two source question sentences are posed by Ryan McCulloch and Lee Tae Young. Both are covered by the single frozen proposition.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "076c35d72b78e1a551b65f32d819c570755da58fa4e5191e0347bd2d5b149309",
+  "repository": "lean4human/L4H-20261210-053516-82C3-McCullochLeeMonolithicOrderProportions",
+  "reviewer_operation": "site-review-ud7kDo0vdm-tk6aEIUAsU_UCrMfHc_stk3rvO5rBbnc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement and both definitions cover the complete text of Question 6.1(5) in arXiv:2602.19340v2. The target chooses the positive integer and interior real threshold before the infinite family, requires pairwise nonisomorphism, and gives every group the finite, nonsolvable and monolithic properties and both requested weak inequalities. The exact-order subset injects into the dividing-order subset, so the two affirmative existence claims can use the same witnesses. The paper’s reduction through soluble quotients is background, and the fixed theorem credits the affirmative witnesses to TrureTuring.",
+  "source_digest": "bb0f47c9f3c4ff54d8e196adc543c2db2c329acd26e21b0e920cc6fdca23fd87",
+  "target_id": "proposition"
+}

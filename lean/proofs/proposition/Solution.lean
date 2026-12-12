@@ -34,4 +34,9 @@ theorem wishpool_solution : wishpool_target_prop := by
       exact hrLtOneReal.le
     · change (r : ℝ) ≤
         (Nat.card {g : Wreath (n + 4) // orderOf g = k} : ℝ) / Nat.card (Wreath (n + 4))
-      exact_mod_cast hExact.le
+      have hExactReal :
+          (r : ℝ) <
+            (((Nat.card {g : Wreath (n + 4) // orderOf g = k} : ℚ) /
+                (Nat.card (Wreath (n + 4)) : ℚ)) : ℝ) :=
+        Rat.cast_lt.2 hExact
+      simpa only [Rat.cast_div, Rat.cast_natCast] using hExactReal.le
